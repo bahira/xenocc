@@ -7,7 +7,7 @@ encoding, embeds the blob with `.incbin`, and rewrites the consumer loop into a
 call to `xeno_v7_gemv_blk`: the weight is decoded and multiplied in registers, so
 it is never materialized in memory.
 
-[![Code](https://img.shields.io/badge/source-xeno--2765%20monorepo%20(private)-blue)]()
+[![Code](https://img.shields.io/badge/source-this%20repository-blue)]()
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 ## Pipeline
@@ -41,9 +41,14 @@ the three variants.
 
 ## Status
 
-Prototype in `xenocc/` of the XENO monorepo (private for now). This repository is
-the home for the extracted tool (a proper plugin interface, CI, and tests); the
-monorepo is the source of truth until then.
+The sources are published here under `xenocc/` (compiler driver, tensor
+generator, packer, and the `demo/` naive / hand-AVX2 / XENO-CC variants), with
+`core/xeno_core.h` at the root. The monorepo remains the source of truth for the
+full pipeline.
+
+Verified from this tree with MinGW: `gen_tensor.c`, `xeno_pack.c` and the demo
+sources build; the 48 MiB tensor and the ELF binaries are regenerated, not
+committed.
 
 ## License
 

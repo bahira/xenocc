@@ -50,6 +50,21 @@ Verified from this tree with MinGW: `gen_tensor.c`, `xeno_pack.c` and the demo
 sources build; the 48 MiB tensor and the ELF binaries are regenerated, not
 committed.
 
+Re-ran the whole pipeline here (Windows, MinGW gcc 15.2, 2 threads, one run):
+
+```
+W.bf16  50,331,648 B
+[xeno_pack] 25,165,824 weights -> 37,809,503 B (75.12%), 1536 blocks
+NAIVE_O3     : 33.884 ms  checksum=-390.984425
+HAND_AVX2_RAW:  3.937 ms  checksum=-390.984936
+XENO-CC      : 12.844 ms  checksum=-390.984910  (PE 37,865,248 B = 75.14%)
+```
+
+The size result reproduces exactly (37,865,248 B, 75.14% of the raw variant).
+XENO-CC is 2.64x faster than `gcc -O3` here but **0.31x of hand AVX2**
+(consistent with the 0.33x above). Checksums agree to ~1e-6 relative, not
+bit-for-bit, because the three variants sum in different orders.
+
 ## License
 
 MIT.

@@ -7,7 +7,7 @@ encoding, embeds the blob with `.incbin`, and rewrites the consumer loop into a
 call to `xeno_v7_gemv_blk`: the weight is decoded and multiplied in registers, so
 it is never materialized in memory.
 
-[![Code](https://img.shields.io/badge/source-xeno--2765-blue)](https://github.com/bahira/xeno-2765/tree/main/xenocc)
+[![Code](https://img.shields.io/badge/source-xeno--2765%20monorepo%20(private)-blue)]()
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 ## Pipeline
@@ -41,9 +41,9 @@ the three variants.
 
 ## Status
 
-Prototype in [`xeno-2765/xenocc`](https://github.com/bahira/xeno-2765/tree/main/xenocc).
-This repository is the home for the extracted tool (a proper plugin interface,
-CI, and tests); the monorepo is the source of truth until then.
+Prototype in `xenocc/` of the XENO monorepo (private for now). This repository is
+the home for the extracted tool (a proper plugin interface, CI, and tests); the
+monorepo is the source of truth until then.
 
 ## License
 
